@@ -11,6 +11,8 @@
 ![单文件离线](https://img.shields.io/badge/单文件-离线可玩-2b2b2b?style=for-the-badge)
 &nbsp;
 ![零依赖](https://img.shields.io/badge/零依赖-纯%20HTML5-e34f26?style=for-the-badge)
+&nbsp;
+[![许可](https://img.shields.io/badge/许可-非商用免费·商用需授权-4a7c59?style=for-the-badge)](LICENSE)
 
 **简体中文** | [English](README.en.md)
 
@@ -164,7 +166,10 @@ git clone https://github.com/cdlimengjing/word-arena.git
 
 ```
 word-arena/
-├── index.html      # 游戏本体（单文件，全部资源已内嵌）
+├── index.html      # 线上版（按需加载）
+├── offline.html    # 离线单文件版（全部资源已内嵌）
+├── img/ font/ voice/  # 线上版的图片、字体、发音
+├── LICENSE         # 许可协议
 ├── README.md       # 中文说明
 ├── README.en.md    # English README
 └── docs/           # README 用的截图和动图
@@ -187,6 +192,13 @@ word-arena/
 - 字体：龚帆霸道体（墨迹版）、优设标题黑、阿里巴巴普惠体
 - 单词发音：edge-tts
 - 角色与场景美术：AI 生成
+
+## 许可协议
+
+- **非商业使用免费**：课堂、个人学习、公益都可以随便用，也欢迎二次开发，代码、角色、美术、特效都包括在内，注明出处即可（[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)）。
+- **商业使用必须授权**：收费课程、付费产品、商业推广，或把角色、美术、特效等资产用于其他商业作品，请先联系开发者取得书面授权。
+- **商业授权联系**：1411654789@qq.com
+- 字体与单词发音属于第三方，遵循各自条款。完整条款见 [LICENSE](LICENSE)。
 
 ---
 

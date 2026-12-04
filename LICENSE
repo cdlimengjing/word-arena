@@ -1,0 +1,53 @@
+单词擂台 · 江湖对决（Word Arena）许可协议
+Copyright (c) 2026 Shadow Lee（GitHub: cdlimengjing）
+
+一、非商业使用：免费，随便用
+本项目的全部原创内容，包括源代码、角色形象与立绘、场景美术、攻击与大招特效、
+界面设计、题库例句与发音打包方式，均采用
+「知识共享 署名-非商业性使用 4.0 国际」许可协议（CC BY-NC 4.0）授权：
+https://creativecommons.org/licenses/by-nc/4.0/legalcode.zh-hans
+
+在非商业用途下，你可以自由地：
+- 使用：课堂教学、个人学习、公益活动等；
+- 修改与二次开发：改代码、改玩法、改角色、改特效、换题库；
+- 分享与再发布：原样或修改后均可。
+条件只有一个：注明出处（项目名称、作者与本仓库链接 https://github.com/cdlimengjing/word-arena）。
+
+二、商业使用：必须事先取得书面授权
+凡用于商业目的，包括但不限于：收费课程或付费产品中使用、对外销售或出租、
+商业推广与广告、将本项目的角色、美术、特效等资产用于其他商业作品，
+都必须事先联系开发者，取得书面授权后方可使用。
+
+商业授权联系邮箱：1411654789@qq.com
+
+三、第三方内容
+项目中用到的字体（龚帆霸道体墨迹版、优设标题黑、阿里巴巴普惠体）与单词发音
+（由 edge-tts 生成）不属于本协议授权范围，仍遵循各自权利人的条款；
+二次开发或商用时请自行确认。
+
+----------------------------------------------------------------------
+Word Arena License
+Copyright (c) 2026 Shadow Lee (GitHub: cdlimengjing)
+
+1. Non-commercial use: free
+All original content of this project, including source code, characters and
+character art, stage art, attack and ultimate effects, UI design, example
+sentences and the audio packaging, is licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+For non-commercial purposes you may use, modify, build on and redistribute it,
+as long as you give credit (project name, author, and a link to
+https://github.com/cdlimengjing/word-arena).
+
+2. Commercial use: written permission required
+Any commercial use, including paid courses or products, sale or rental,
+advertising, or using the characters, art or effects in other commercial
+work, requires prior written permission from the developer.
+
+Commercial licensing contact: 1411654789@qq.com
+
+3. Third-party content
+The fonts (龚帆霸道体, YouSheBiaoTiHei, Alibaba PuHuiTi) and the word audio
+(generated with edge-tts) are not covered by this license and remain under
+their owners' terms.

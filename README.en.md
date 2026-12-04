@@ -11,6 +11,8 @@ Answer right to strike. Three in a row unleashes a special. Six in a row fires a
 ![Single file](https://img.shields.io/badge/single%20file-works%20offline-2b2b2b?style=for-the-badge)
 &nbsp;
 ![Zero dependencies](https://img.shields.io/badge/zero%20deps-pure%20HTML5-e34f26?style=for-the-badge)
+&nbsp;
+[![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-4a7c59?style=for-the-badge)](LICENSE)
 
 [简体中文](README.md) | **English**
 
@@ -164,7 +166,10 @@ Or download just `index.html` and carry it to class on a USB stick.
 
 ```
 word-arena/
-├── index.html      # the game (single file, all assets inlined)
+├── index.html      # online version (loads on demand)
+├── offline.html    # offline single file (all assets inlined)
+├── img/ font/ voice/  # images, fonts and audio for the online version
+├── LICENSE         # license
 ├── README.md       # Chinese README
 ├── README.en.md    # English README
 └── docs/           # screenshots and GIF for the READMEs
@@ -187,6 +192,13 @@ word-arena/
 - Fonts: 龚帆霸道体 (ink edition), 优设标题黑 (YouSheBiaoTiHei), Alibaba PuHuiTi
 - Pronunciation: edge-tts
 - Character and stage art: AI-generated
+
+## License
+
+- **Free for non-commercial use**: classrooms, personal study and non-profit use are welcome, and so is building on it. Code, characters, art and effects are all included; just give credit ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).
+- **Commercial use needs permission**: paid courses or products, advertising, or using the characters, art or effects in other commercial work require prior written permission.
+- **Commercial licensing**: 1411654789@qq.com
+- Fonts and word audio are third-party and follow their own terms. Full text in [LICENSE](LICENSE).
 
 ---
 
