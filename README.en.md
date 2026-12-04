@@ -67,7 +67,7 @@ Drilling vocabulary is dull. Here, every question lands like a hit in a fighting
 
 ## How to play
 
-1. Pick a mode: **双人对战** (two players) or **人机对战** (vs computer; the computer answers for the right side, with Easy / Normal / Hard; press `M` to switch). Each side picks a fighter, then press **开战** (Fight) or `Enter`. A 3-2-1 countdown starts the match.
+1. Pick a mode: **双人对战** (two players) or **人机对战** (vs computer; the computer answers for the right side, with Easy (65–75% correct, answers in 7–9 s) / Medium (75–90%, 5–7 s) / Hard (90–95%, 2–5 s, longer for harder words and sentences); press `M` to switch). Each side picks a fighter, then press **开战** (Fight) or `Enter`. A 3-2-1 countdown starts the match.
 2. A match is **10 questions**, **100 seconds** in total, **10 seconds** per question. Both sides get different questions at the same time, so no copying.
 3. The **first** correct answer attacks. If the other side **also answers correctly, but later**, it guards and takes half damage. A wrong answer or timeout takes full damage.
 4. Each side has **1500** HP. When the 10 questions or the clock run out, the side with more HP wins. Equal HP is a draw.
