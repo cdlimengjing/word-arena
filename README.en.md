@@ -112,7 +112,7 @@ The top bar has **自动演示** (auto demo) and **重开** (restart). Auto demo
 | Sentence translation | *She often goes to the library on weekends.* / 她周末经常去博物馆。 Is the translation right? | True / False |
 | Fill in the blank | A sentence with a gap; four options of the same part of speech, only one fits | 1 of 4 |
 
-The built-in bank targets upper primary to first-year middle school in China: **64 words, 30 sentence pairs and 28 fill-in-the-blank items**, every word with spoken pronunciation.
+The built-in bank covers the PEP primary English textbooks (2024 edition, Grade 3 to Grade 6): **939 words, 184 sentence pairs and 92 fill-in-the-blank items**, plus a 64-word extension set. Pick a single book on the select screen. Every word has spoken pronunciation: male heroes answer in a male voice, female heroes in a female voice.
 
 ## The roster
 
@@ -130,6 +130,9 @@ The built-in bank targets upper primary to first-year middle school in China: **
 | 昭华 Zhao Hua | Light | Bell staff | 金铃印 Golden Bell Seal | 圣光阵 Holy Light Array | 昭明·天光 Heavenly Radiance |
 
 ## Quick start
+
+The online version loads on demand with progress bars: the first screen loads portraits and fonts only, each match loads just the two fighters and its stage, and word audio loads when it plays. For offline classrooms, download `offline.html` (one file, about 21 MB) and open it.
+
 
 **Play online**: <https://cdlimengjing.github.io/word-arena/>. Chrome or Edge in full screen (`F11`) looks best.
 
@@ -173,7 +176,8 @@ word-arena/
 - [x] Five vocabulary question types, different questions per side
 - [x] Victory animation and match stats
 - [ ] Background music and richer impact sounds
-- [ ] Word banks by textbook and grade (PEP, FLTRP, RAZ and more)
+- [x] PEP Grade 3–6 word bank, selectable by book
+- [ ] More textbooks (FLTRP, RAZ and more)
 - [ ] Custom word list import for teachers
 - [ ] Unique effects for every fighter
 - [ ] More subjects (classical poems, mental math and more)
