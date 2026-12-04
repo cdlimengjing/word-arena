@@ -32,9 +32,8 @@ Answer right to strike. Three in a row unleashes a special. Six in a row fires a
 - [The roster](#the-roster)
 - [Quick start](#quick-start)
 - [In the classroom](#in-the-classroom)
-- [How it's built](#how-its-built)
-- [Roadmap](#roadmap)
 - [Credits](#credits)
+- [License](#license)
 
 ## What it is
 
@@ -135,7 +134,6 @@ The built-in bank covers the PEP primary English textbooks (2024 edition, Grade 
 
 The online version loads on demand with progress bars: the first screen loads portraits and fonts only, each match loads just the two fighters and its stage, and word audio loads when it plays. For offline classrooms, download `offline.html` (one file, about 21 MB) and open it.
 
-
 **Play online**: <https://cdlimengjing.github.io/word-arena/>. Chrome or Edge in full screen (`F11`) looks best.
 
 **Play offline**:
@@ -153,39 +151,6 @@ Or download just `index.html` and carry it to class on a USB stick.
 - **Format**: two students per match while the class guesses quietly. Best of three, or king of the hill where the winner stays on.
 - **Pacing**: a match runs about 3 to 5 minutes, good for a warm-up or an end-of-lesson review.
 - **Readable from the back row**: large bold question text, health bars and streaks across the top.
-
-## How it's built
-
-- **Vanilla stack**: HTML5 Canvas 2D and plain JavaScript, no frameworks or dependencies.
-- **Layered rendering**: background, fighters and foreground effects draw on separate layers. Particles, slash trails, light pillars, sigils and afterimages are procedural, not sprite sheets.
-- **Game feel**: timing borrowed from fighting games, with hit-stop, screen shake, hit flash, knockback, slow motion and damage numbers.
-- **Character art**: AI-generated 3D anime portraits. Each fighter starts from a master design, and every pose is drawn from that reference so the character stays consistent. Every cut-out was checked by hand.
-- **Sound effects**: synthesized live with the Web Audio API (sword wind, impacts, thunder, rock, shadow, bells, gong), so there are no audio files to load.
-- **Pronunciation**: pre-generated with edge-tts and embedded.
-- **Packaging**: a build script inlines images, subsetted Chinese fonts and audio into one `index.html` of about 13.6 MB.
-
-```
-word-arena/
-├── index.html      # online version (loads on demand)
-├── offline.html    # offline single file (all assets inlined)
-├── img/ font/ voice/  # images, fonts and audio for the online version
-├── LICENSE         # license
-├── README.md       # Chinese README
-├── README.en.md    # English README
-└── docs/           # screenshots and GIF for the READMEs
-```
-
-## Roadmap
-
-- [x] 10 fighters, seven element effect sets, fighter select
-- [x] Five vocabulary question types, different questions per side
-- [x] Victory animation and match stats
-- [ ] Background music and richer impact sounds
-- [x] PEP Grade 3–6 word bank, selectable by book
-- [ ] More textbooks (FLTRP, RAZ and more)
-- [ ] Custom word list import for teachers
-- [ ] Unique effects for every fighter
-- [ ] More subjects (classical poems, mental math and more)
 
 ## Credits
 
