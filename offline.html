@@ -436,7 +436,7 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 #vsx .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:vsF .5s .55s both;z-index:4;pointer-events:none}
 @keyframes vsF{0%{opacity:.9}100%{opacity:0}}
 #vsx.out{animation:vsOut .35s forwards}@keyframes vsOut{to{opacity:0}}
-</style><style>#wrap .opt.long{padding-left:64px;padding-right:12px;letter-spacing:0;text-wrap:balance;font-size:23px;line-height:1.2}
+</style><style>#wrap .opt.long{padding-left:64px;padding-right:12px;letter-spacing:0;font-size:23px;line-height:1.2}
 #aud b{width:40px!important;height:40px!important;font-size:21px!important;line-height:36px!important}
 #aud{gap:6px!important}</style></head><body>
 <div id="wrap"><div id="stage">
@@ -1391,4 +1391,9 @@ window.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.clo
 function duckSet(){if(!AU.mg||!AC)return;const t=AC.currentTime,v=AU.on.m?AU.VM*(AU.duck>0?.5:1):0;AU.mg.gain.cancelScheduledValues(t);AU.mg.gain.setValueAtTime(AU.mg.gain.value,t);AU.mg.gain.linearRampToValueAtTime(v,t+(AU.duck>0?.12:.45));}
 function duckV(a){if(a._dk)return;a._dk=1;AU.duck++;duckSet();const end=()=>duckEnd(a);a.addEventListener('ended',end);a.addEventListener('error',end);a.addEventListener('pause',end);setTimeout(end,6000);}
 function duckEnd(a){if(!a._dk||a._dk===2)return;a._dk=2;setTimeout(()=>{AU.duck=Math.max(0,AU.duck-1);duckSet();},300);}
+</script><script>
+function fitOpts(st){const p=$('pp'+st.i);if(!p)return;p.querySelectorAll('.opt.long').forEach(o=>{let sp=o.querySelector('.ot');if(!sp){const t=[...o.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(!t.length)return;sp=document.createElement('span');sp.className='ot';t[0].before(sp);t.forEach(n=>sp.appendChild(n));}
+ o.style.fontSize='';const LR=()=>{const g=document.createRange();g.selectNodeContents(sp);const m=new Map();for(const r of g.getClientRects()){if(r.width<1)continue;const k=Math.round(r.top);m.set(k,(m.get(k)||0)+r.width)}return [...m.values()]};const lines=()=>LR().length;const lastShort=()=>{const r=LR().map(w=>({width:w}));return r.length>1&&r[r.length-1].width<r[0].width*.25};
+ if(lines()>1&&lastShort()){for(const f of [22,21,20]){o.style.fontSize=f+'px';if(lines()===1)return;}o.style.fontSize='';}});}
+{const _r=render;render=function(st){_r(st);try{fitOpts(st)}catch(e){}};}
 </script></body></html>
