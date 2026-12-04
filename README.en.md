@@ -6,7 +6,7 @@
 
 Answer right to strike. Three in a row unleashes a special. Six in a row fires an ultimate.
 
-[![Play online](https://img.shields.io/badge/Play%20online-GitHub%20Pages-c9a35a?style=for-the-badge)](https://cdlixuefeng.github.io/word-arena/)
+[![Play online](https://img.shields.io/badge/Play%20online-GitHub%20Pages-c9a35a?style=for-the-badge)](https://cdlimengjing.github.io/word-arena/)
 &nbsp;
 ![Single file](https://img.shields.io/badge/single%20file-works%20offline-2b2b2b?style=for-the-badge)
 &nbsp;
@@ -67,20 +67,29 @@ Drilling vocabulary is dull. Here, every question lands like a hit in a fighting
 
 ## How to play
 
-1. Each side picks a fighter, then press **开战** (Fight) or `Enter`.
-2. Both sides get a question at the same time and answer independently, **15 seconds** per question.
-3. Right answers attack; a wrong answer or timeout resets your streak. The first to drain the other's **1500** HP wins.
+1. Pick a mode: **双人对战** (two players) or **人机对战** (vs computer; the computer answers for the right side, with Easy / Normal / Hard; press `M` to switch). Each side picks a fighter, then press **开战** (Fight) or `Enter`. A 3-2-1 countdown starts the match.
+2. A match is **10 questions**, **100 seconds** in total, **10 seconds** per question. Both sides get different questions at the same time, so no copying.
+3. The **first** correct answer attacks. If the other side **also answers correctly, but later**, it guards and takes half damage. A wrong answer or timeout takes full damage.
+4. Each side has **1500** HP. When the 10 questions or the clock run out, the side with more HP wins. Equal HP is a draw.
 
-### Combo rules
+### Energy and moves
 
-| Streak | Move | What happens |
-| :---: | :--- | :--- |
-| 1, 2 | Normal attack | Two alternating strikes with slash trails, sparks and hit flash |
-| 3 | Special | The fighter's element special, more damage |
-| 6 | Ultimate | Screen dim, close-up cut-in, slow-motion finish, the most damage |
-| Wrong / timeout | — | Streak resets to zero |
+The energy gauge has 6 pips: +1 per correct answer, −1 after 2 wrong in a row, emptied after 3 wrong in a row.
 
-After an ultimate, the count starts over so you can build toward the next one.
+| Energy | Move | Damage (guarded) |
+| :---: | :--- | :---: |
+| 0–2 | Normal attack | 120 (60) |
+| 3–5 | Special | 180 (90) |
+| At 5 | The next question is an **ultimate question** (a sentence). Answer it right to fire the ultimate; the gauge empties | 360 (180) |
+
+An ultimate deals 3× a normal attack, so the side behind can still turn the match around. If both sides answer their ultimate question, both ultimates fire.
+
+### Results
+
+- **完胜 · PERFECT K.O.**: the winner is at full HP and drains the other side to 0. Gold full-screen finish.
+- **胜利 (Victory)**: any other win (a KO with HP lost, or more HP when time runs out).
+- **平局 (Draw)**: equal HP.
+- The results screen lists each side's missed words (up to 4) for review.
 
 ### Controls
 
@@ -122,12 +131,12 @@ The built-in bank targets upper primary to first-year middle school in China: **
 
 ## Quick start
 
-**Play online**: <https://cdlixuefeng.github.io/word-arena/>. Chrome or Edge in full screen (`F11`) looks best.
+**Play online**: <https://cdlimengjing.github.io/word-arena/>. Chrome or Edge in full screen (`F11`) looks best.
 
 **Play offline**:
 
 ```bash
-git clone https://github.com/cdlixuefeng/word-arena.git
+git clone https://github.com/cdlimengjing/word-arena.git
 # Open word-arena/index.html directly. No server, no network.
 ```
 
