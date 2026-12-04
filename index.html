@@ -1300,7 +1300,7 @@ if(!MANUAL)requestAnimationFrame(frame);else window.__adv(32);
 document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});})();</script><script>
 const AUDM={"sfx":{"slash":["sfx_slash1","sfx_slash2"],"punch":["sfx_punch1","sfx_punch2","sfx_punch3"],"rock":["sfx_rock1","sfx_rock2"],"dark":["sfx_dark1","sfx_dark2"],"holy":["sfx_holy1","sfx_holy2"],"gong":["sfx_gong1","sfx_gong2"]},"bgm":{"bgm_battle":{"loopStart":0.6,"loopEnd":56.179977324263035},"bgm_select":{"loopStart":0.6,"loopEnd":58.327460317460314},"bgm_win":{}}};
 const AU={raw:{},buf:{},pend:{},lastK:{},lastT:{},cur:null,src:null,g:null,started:false,
- on:{m:localStorage.getItem('wa_mus')!=='0',s:localStorage.getItem('wa_sfx')!=='0'},VM:.35,VS:.72,duck:0};
+ on:{m:localStorage.getItem('wa_mus')!=='0',s:localStorage.getItem('wa_sfx')!=='0'},VM:.28,VS:.58,duck:0};
 function abus(){const a=ac();if(!a)return null;if(!AU.sg){AU.sg=a.createGain();AU.sg.gain.value=AU.on.s?AU.VS:0;AU.sg.connect(a.destination);AU.mg=a.createGain();AU.mg.gain.value=AU.on.m?AU.VM:0;AU.mg.connect(a.destination);}return a}
 function SB(a){abus();return AU.sg||a.destination}
 function afetch(n){if(AU.raw[n])return Promise.resolve(AU.raw[n]);if(AU.pend[n])return AU.pend[n];
