@@ -465,8 +465,13 @@ const POSES=['idle','atk1','atk2','skill','hit','block','win','lose'];
 for(const c of CH){for(const p of POSES)c[p]={h:(PHC[c.id][p]||PH[p]),ax:PM[c.id][p]};}
 const IMG_T={};
 const IMG=new Proxy(IMG_T,{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)){const im=new Image();im.decoding='async';im.src=SRC(k);t[k]=im;}return t[k];}});
-function loadImg(k){const im=IMG[k];if(im.complete&&im.naturalWidth)return Promise.resolve();return (im.decode?im.decode():new Promise((a,b)=>{im.onload=a;im.onerror=b;})).catch(()=>{});}
-function loadAll(keys,on){let n=0;const N=keys.length||1;on(0);return Promise.all(keys.map(k=>loadImg(k).then(()=>{n++;on(n/N);})));}
+function loadImg(k,tr=0){const im=IMG[k];if(im.complete&&im.naturalWidth)return Promise.resolve(true);
+ return new Promise(res=>{let done=0;const ok=()=>{if(done++)return;(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>res(true));};
+  const bad=()=>{if(done++)return;if(tr<2){setTimeout(()=>{const n=new Image();n.decoding='async';n.src=SRC(k)+'?r='+Date.now();IMG_T[k]=n;loadImg(k,tr+1).then(res);},500*(tr+1));}else res(false);};
+  if(im.complete&&!im.naturalWidth){bad();return;}
+  im.addEventListener('load',ok,{once:true});im.addEventListener('error',bad,{once:true});
+  if(im.complete&&im.naturalWidth)ok();});}
+function loadAll(keys,on){let n=0;const N=keys.length||1;on(0);return Promise.all(keys.map(k=>loadImg(k).then(v=>{n++;on(n/N);return v;})));}
 function matchKeys(stageKey){const ids=F.map(f=>ch(f).id);return KEYS.filter(k=>ids.some(id=>k.startsWith(id+'_'))||k.startsWith('fx_')).concat(stageKey?[stageKey]:[]);}
 function freeImgs(keep){const ks=new Set(keep);
  for(const k of Object.keys(IMG_T)){if(ks.has(k)||k.endsWith('_ava'))continue;delete IMG_T[k];}
@@ -476,7 +481,7 @@ setTimeout(()=>{const ks=CH.map(c=>c.id+'_ava').concat(F.map(f=>ch(f).id+'_idle'
  const fl=['BD','YS','TX'].map(f=>document.fonts.load('40px '+f,'江湖').catch(()=>{}));let fd=0;const FN=fl.length,IN=ks.length;
  let ir=0;const show=()=>{const p=Math.round((fd+ir*IN)/(FN+IN)*100);b.querySelector('.bp').textContent='载入资源 '+p+'%';b.querySelector('.bb i').style.width=p+'%';};
  fl.forEach(x=>x.then(()=>{fd++;show();}));
- Promise.all([Promise.all(fl),loadAll(ks,r=>{ir=r;show();})]).then(()=>{b.classList.add('done');setTimeout(()=>b.remove(),500);});
+ const bootRun=()=>Promise.all([Promise.all(fl),loadAll(ks,r=>{ir=r;show();})]).then(rs=>{if(rs[1].includes(false)){b.querySelector('.bp').textContent='资源加载失败，点击屏幕重试';b.onclick=()=>{b.onclick=null;ir=0;show();bootRun();};return;}if(typeof buildSel==='function')buildSel();if(typeof selUI==='function')selUI();b.classList.add('done');setTimeout(()=>b.remove(),500);});bootRun();
  if(0)loadAll(ks,r=>{const p=Math.round(r*100);b.querySelector('.bp').textContent='载入资源 '+p+'%';b.querySelector('.bb i').style.width=p+'%';}).then(()=>{b.classList.add('done');setTimeout(()=>b.remove(),500);});},0);
 const MAXHP=1500, FEET=880, XS=[560,1360];
 // ======== 舞台缩放 ========
@@ -1166,7 +1171,7 @@ function startMatch(){if(cdOn)return;cdOn=true;ac();$('start').classList.add('of
  cd.classList.add('on');
  const keys=matchKeys(STAGES[stageI][0]);freeImgs(keys);const ld=cd.querySelector('.n'),lb=$('cdbar');ld.className='n ld';lb.classList.add('on');
  const vx=voxNeed();let ri=0,rv=0;const NI=keys.length,NV=vx.length*4;const upd=()=>{const p=Math.round((ri*NI+rv*4)/(NI+NV)*100);ld.textContent='载入本局资源 '+p+'%';lb.firstChild.style.width=p+'%';};
- Promise.all([loadAll(keys,r=>{ri=r;upd();}),...vx.map(([g,b])=>loadVox(g,b).then(()=>{rv++;upd();}))]).then(()=>{ld.textContent='';ld.className='n';lb.classList.remove('on');const t0=gt;cdGo();});}
+ const run=()=>Promise.all([loadAll(keys,r=>{ri=r;upd();}),...vx.map(([g,b])=>loadVox(g,b).then(()=>{rv++;upd();}))]).then(rs=>{if(rs[0].includes(false)){ld.textContent='资源加载失败 · 点击重试';cd.style.pointerEvents='auto';cd.onclick=()=>{cd.onclick=null;cd.style.pointerEvents='';ri=0;rv=0;upd();run();};return;}ld.textContent='';ld.className='n';lb.classList.remove('on');const t0=gt;cdGo();});run();}
 function cdGo(){const cd=$('cd'),stg=cd.querySelector('.stg');
  ['3','2','1'].forEach((t,k)=>at(300+k*900,()=>{cdShow('go',t);SFX.rock();SFX.whoosh(.6+k*.3);shake(8+k*4);}));
  at(300+3*900,()=>{cdShow('fight','FIGHT');SFX.gong();SFX.whoosh(2);flash(.6,'#ffd76a');shake(24);for(const f of F){const p=chest(f);burst(p.x,FEET-40,ch(f).c,30,18);}});
