@@ -6,7 +6,7 @@
 @font-face{font-family:BD;src:url(font/BD.woff2) format("woff2");}
 @font-face{font-family:YS;src:url(font/YS.woff2) format("woff2");}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{width:100%;height:100%;background:#07070b;overflow:hidden;touch-action:manipulation}
+html,body{width:100%;height:100%;background:#07070b;overflow:hidden;touch-action:none;overscroll-behavior:none}
 #wrap{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 #stage{position:absolute;inset:0;overflow:hidden;background:#0b0b12}
 #bg{position:absolute;left:-222px;top:-300px;width:2365px;height:1320px;background:url(img/arena.webp) center/100% 100%;filter:saturate(.95) brightness(.92)}
@@ -1232,4 +1232,6 @@ const MANUAL=location.search.includes('manual');
 window.__adv=ms=>{for(let t=0;t<ms;t+=16){last=0;frame(16*SLOW);}};
 setChar(F[0]);setChar(F[1]);for(const f of F)streakUI(f);
 if(!MANUAL)requestAnimationFrame(frame);else window.__adv(32);
-</script></body></html>
+</script><script>(()=>{const no=e=>{e.preventDefault();};
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});})();</script></body></html>
