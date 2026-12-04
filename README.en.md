@@ -48,9 +48,10 @@ Drilling vocabulary is dull. Here, every question lands like a hit in a fighting
 - **Seven element effect sets**, drawn live on Canvas: a storm of swords, a phoenix of fire, a thunder strike, a falling ice moon, erupting rock spires, a blood moon void, and a golden wheel of light.
 - **No copying across the aisle**: each side gets different questions, each card sits under its own fighter, and one side's answer never appears in the other side's question.
 - **Real vocabulary practice, not picture matching**: part of speech, English to Chinese, Chinese to English, sentence-translation true/false, and fill in the blank.
-- **Fighter select** before each match, by keyboard, mouse or touch.
+- **Fighter select**: in two-player mode each side picks and locks in; against the computer it works like *The King of Fighters*: the CPU cursor races across the roster, slows down and locks in, then a VS screen opens the match.
+- **Music and sound**: looping select and battle themes, a victory theme on the results screen, and several random takes of each sound (sword swing, heavy punch, rock smash, shadow burst, holy chime, gong). Music and sound each have their own toggle, and audio loads on demand so the first screen stays fast.
 - **Victory screen** with the winner's name in brush script, light rays and particles, plus correct answers, best streak and accuracy.
-- **One file, works offline**: a single `index.html` holds every image, font, pronunciation clip and line of code. Copy it to a USB stick and it runs with no network.
+- **One file, works offline**: `offline.html` holds every image, font, sound, pronunciation clip and line of code. Copy it to a USB stick and it runs with no network.
 
 ## Screenshots
 
@@ -68,7 +69,9 @@ Drilling vocabulary is dull. Here, every question lands like a hit in a fighting
 
 ## How to play
 
-1. Pick a mode: **双人对战** (two players) or **人机对战** (vs computer; the computer answers for the right side, with Easy (65–75% correct, answers in 7–9 s) / Medium (75–90%, 5–7 s) / Hard (90–95%, 2–5 s, longer for harder words and sentences); press `M` to switch). Each side picks a fighter, then press **开战** (Fight) or `Enter`. A 3-2-1 countdown starts the match.
+1. Pick a mode: **双人对战** (two players) or **人机对战** (vs computer; the computer answers for the right side, with Easy (65–75% correct, answers in 7–9 s) / Medium (75–90%, 5–7 s) / Hard (90–95%, 2–5 s, longer for harder words and sentences); press `M` to switch). Each side picks a fighter, then press **开战** (Fight) or `Enter`. A VS screen and a 3-2-1 countdown start the match.
+   - Select keys: left `A` `S` move, `W` confirm, `Q` undo; right `K` `L` move, `P` confirm, `O` undo (against the computer, the right side is picked at random).
+   - Answer keys: the four options sit in a 2×2 grid. Left uses `Q` `W` / `A` `S`, right uses `O` `P` / `K` `L`, matching the key positions (top-left, top-right, bottom-left, bottom-right). Each option shows its key. Mouse and touch still work.
 2. A match is **10 questions**, **100 seconds** in total, **10 seconds** per question. Both sides get different questions at the same time, so no copying.
 3. The **first** correct answer attacks. If the other side **also answers correctly, but later**, it guards and takes half damage. A wrong answer or timeout takes full damage.
 4. Each side has **1500** HP. When the 10 questions or the clock run out, the side with more HP wins. Equal HP is a draw.
