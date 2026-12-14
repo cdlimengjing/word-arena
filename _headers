@@ -1,0 +1,4 @@
+/
+  Content-Security-Policy: script-src 'self' https://busuanzi.ibruce.info
+/index.html
+  Content-Security-Policy: script-src 'self' https://busuanzi.ibruce.info
