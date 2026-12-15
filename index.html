@@ -438,7 +438,26 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
 #vsx.out{animation:vsOut .35s forwards}@keyframes vsOut{to{opacity:0}}
 </style><style>#wrap .opt.long{padding-left:64px;padding-right:12px;letter-spacing:0;font-size:23px;line-height:1.2}
 #aud b{width:40px!important;height:40px!important;font-size:21px!important;line-height:36px!important}
-#aud{gap:6px!important}</style></head><body>
+#aud{gap:6px!important}</style><!--LMJ-SUBNAV-CSS:START--><style>
+/* 李梦境AIGC 子站底部导航 lmj-subnav v1：七站同一份结构和样式，只换主题类 */
+.lmj-subnav{--lmj-fg:rgba(20,32,26,.72);--lmj-strong:#14201A;--lmj-brand:rgba(20,32,26,.62);--lmj-acc:#E8542F;box-sizing:border-box;position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 16px;width:100%;max-width:100%;min-width:0;margin:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));font:400 12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;text-align:center;color:var(--lmj-fg);background:none;border:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-user-select:auto;user-select:auto}
+.lmj-subnav--dark{--lmj-fg:rgba(255,255,255,.66);--lmj-strong:#fff;--lmj-brand:rgba(255,255,255,.52)}
+.lmj-subnav>*{box-sizing:border-box;margin:0;padding:4px 0 2px;white-space:nowrap;font:inherit;letter-spacing:inherit;line-height:inherit}
+.lmj-subnav .lmj-subnav__brand{color:var(--lmj-brand);font-size:11px;letter-spacing:.08em}
+.lmj-subnav .lmj-subnav__brand::after{content:"";display:inline-block;width:1px;height:9px;margin-left:16px;background:currentColor;opacity:.55;vertical-align:-1px}
+.lmj-subnav .lmj-subnav__a{color:var(--lmj-fg);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.lmj-subnav a.lmj-subnav__a:hover{color:var(--lmj-strong);border-bottom-color:currentColor}
+.lmj-subnav a.lmj-subnav__a:focus-visible{color:var(--lmj-strong);outline:2px solid var(--lmj-acc);outline-offset:2px;border-radius:2px}
+.lmj-subnav .lmj-subnav__a.is-cur{color:var(--lmj-strong);font-weight:600;border-bottom-color:var(--lmj-acc);cursor:default}
+@media (max-width:480px){.lmj-subnav{gap:2px 14px;padding-top:16px}}
+@media print{.lmj-subnav{display:none!important}}
+/* 背单词擂台：舞台是 16:9 等比缩放、四周黑边。导航只在开始页（#wrap.selmode）出现，固定在舞台下方的黑边里；
+   黑边高度 = 50vh - 28.125vw，不够放下导航时整条移出屏幕（不会压到舞台），对局中隐藏。 */
+.lmj-subnav--word{position:fixed;left:0;right:0;z-index:60;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));bottom:min(0px,calc((50vh - 28.125vw - 44px) * 1000))}
+@media (max-width:600px){.lmj-subnav--word{bottom:min(0px,calc((50vh - 28.125vw - 84px) * 1000))}}
+#wrap:not(.selmode)~.lmj-subnav{display:none}
+</style><!--LMJ-SUBNAV-CSS:END-->
+</head><body>
 <div id="wrap"><div id="stage">
   <div id="shake" style="position:absolute;inset:0;z-index:0">
     <div id="bg"></div><div id="bgshade"></div><div id="world">
@@ -482,4 +501,5 @@ canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:
     <div class="pad" id="pad1"></div>
   </div>
 </div></div>
+<!--LMJ-SUBNAV:START--><nav class="lmj-subnav lmj-subnav--dark lmj-subnav--word" aria-label="李梦境AIGC 站点导航"><span class="lmj-subnav__brand">李梦境AIGC</span><a class="lmj-subnav__a" href="https://limengjing.com/">主页</a><a class="lmj-subnav__a" href="https://lxf.limengjing.com/">简历</a><a class="lmj-subnav__a" href="https://aiss.limengjing.com/">AI 赛事</a><span class="lmj-subnav__a is-cur" aria-current="page">背单词擂台</span><a class="lmj-subnav__a" href="https://earthonline.limengjing.com/">地球 online</a><a class="lmj-subnav__a" href="https://qm.limengjing.com/">予名</a><a class="lmj-subnav__a" href="https://skill.limengjing.com/">开源 Skill</a></nav><!--LMJ-SUBNAV:END-->
 <script src="js/s1.js"></script><script src="js/s2.js"></script><script src="js/s3.js"></script><script src="js/s4.js"></script><script src="js/s5.js"></script><script src="js/s6.js"></script><style>#start #bsz{position:absolute;right:26px;top:22px;font:20px/1 YS,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#8d7f62;letter-spacing:1px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}#start #bsz.on{opacity:.75}</style><script src="js/s7.js"></script></body></html>
